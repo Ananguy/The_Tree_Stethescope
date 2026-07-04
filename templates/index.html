@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wood Borer Detection System</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Wood Borer Detection System</h1>
+            <p>Real-time pest detection via acoustic analysis</p>
+        </header>
+
+
+        <main>
+
+            <!-- Real-time Results Section -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Real-time Analysis Results</h2>
+                    <div class="panel-header-controls">
+                        <span id="connectionIndicator" class="connection-indicator-dot">●</span>
+                        <button class="btn btn-danger btn-sm" onclick="clearAllResults()"
+                            title="Clear all test data">Clear Data</button>
+                    </div>
+                </div>
+
+                <div class="panel-content">
+                    <div id="resultsContainer" class="results-container">
+                        <div class="placeholder-message">
+                            <p>Waiting for device data...</p>
+                            <small>Results from connected devices will appear here</small>
+                        </div>
+                    </div>
+
+                    <div id="recentResultsList" class="recent-results" style="display: none;">
+                        <h3>Recent Results</h3>
+                        <div id="resultsList" class="results-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Remedy Recommendations -->
+            <section id="remedyPanel" class="panel remedy-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2>Recommended Remedies</h2>
+                </div>
+
+                <div class="panel-content">
+                    <!-- Healthy - no remedy needed -->
+                    <div id="remedyHealthy" class="remedy-card remedy-healthy" style="display: none;">
+                        <div class="remedy-icon">&#127794;</div>
+                        <h3>Your Tree is Healthy</h3>
+                        <p>No infestation detected. Keep monitoring regularly to catch any early signs of wood borer
+                            activity.</p>
+                        <div class="remedy-tips">
+                            <h4>Prevention Tips</h4>
+                            <ul>
+                                <li>Maintain tree health with proper watering and fertilization</li>
+                                <li>Avoid mechanical injuries to bark from mowers or trimmers</li>
+                                <li>Prune dead or weak branches during the correct season</li>
+                                <li>Whitewash trunks to deter egg-laying by adult borers</li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <!-- Low Infestation -->
+                    <div id="remedyLow" class="remedy-card remedy-low" style="display: none;">
+                        <div class="remedy-icon">&#9888;&#65039;</div>
+                        <h3>Infestation Detected</h3>
+                        <p>Low amount of beetles/borer activity found. Prompt action can save the tree with minimal
+                            intervention.
+                        </p>
+                        <div class="remedy-tips">
+                            <h4>Recommended Treatment</h4>
+                            <ul>
+                                <li><strong>Mechanical Removal:</strong> Carefully extract larvae from visible tunnels
+                                    using a thin wire or knife</li>
+                                <li><strong>Wound Sealing:</strong> Seal all tree wounds with tree paint to block
+                                    egg-laying sites</li>
+                                <li><strong>Pruning:</strong> Cut and destroy infested branches before larvae spread
+                                    further</li>
+                                <li><strong>Neem Oil Spray:</strong> Apply neem-based bark spray as a natural deterrent
+                                </li>
+                                <li><strong>Physical Barriers:</strong> Wrap trunk base with burlap or fine mesh to
+                                    prevent new egg-laying</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Wood Borer Detection System - Acoustic Pest Detection</p>
+            <small>Connected devices: <span id="deviceCount">0</span></small>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=2"></script>
+</body>
+
+</html>

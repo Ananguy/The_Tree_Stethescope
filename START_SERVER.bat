@@ -1,0 +1,6 @@
+@echo off
+echo Starting Wood Borer Detection Server...
+echo Opening Dashboard...
+start http://localhost:5000
+python app.py
+pause
